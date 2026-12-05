@@ -1,27 +1,26 @@
-# Cloudflare Pages Deployment & Aethermind 2026 Preliminary Submission Guide
+# Cloudflare Workers (Static Assets) Deployment & Aethermind 2026 Submission Guide
 
-## 1. Cloudflare Pages Deployment (Static Frontend Prototype)
+## 1. Cloudflare Deployment (Static Frontend Prototype)
 
-Build settings configured in this repository:
-- **Framework preset:** `Vite` (or `None` with static command)
+Build settings configured in this repository (`wrangler.toml`):
+- **Worker / Project Name:** `aethermind-brac`
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
-- **SPA Routing:** Configured via `public/_redirects` (`/* /index.html 200`) and hash-safe navigation (`#/`)
-- **Wrangler config:** [`wrangler.toml`](../wrangler.toml)
+- **Deploy command (Workers Builds):** `npx wrangler deploy`
+- **Static assets directory:** `./dist` (`not_found_handling = "single-page-application"`)
 
 ### Option A: Deploy via Cloudflare Dashboard (Connected to GitHub — Recommended)
-1. Log in to **Cloudflare Dashboard** -> **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
+1. Log in to **Cloudflare Dashboard** -> **Workers & Pages** -> **Create** -> **Import a repository**.
 2. Select repository **`Rocke33/AETHERMIND_BRAC`**.
 3. Set:
    - Production branch: `main`
    - Build command: `npm run build`
-   - Build output directory: `dist`
-4. Click **Save and Deploy**. Cloudflare provides a public `https://<project>.pages.dev` URL automatically on every push.
+   - Deploy command: `npx wrangler deploy`
+4. Click **Save and Deploy**. Cloudflare builds `dist/` and deploys it as static assets at `https://aethermind-brac.<subdomain>.workers.dev`.
 
 ### Option B: Direct CLI Deploy via Wrangler
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name bug-busters-aethermind
+npx wrangler deploy
 ```
 *(Requires `npx wrangler login` once on your local machine.)*
 
